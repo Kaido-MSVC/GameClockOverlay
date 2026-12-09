@@ -1,26 +1,26 @@
-# GameClock Overlay v0.3.1
+# GameClock Overlay v0.3.2
 
 Windows 11 x64 透明置頂時鐘，可選擇透過 RTSS 在遊戲畫面中顯示時間。
-C# 15 + **Avalonia 12.1.6** + .NET 11，MIT 授權。沒有網路請求、遙測、遊戲注入、自製 DirectX Hook、背景服務或管理員權限需求。
+C# 15 + **Avalonia 12.2.1** + .NET 11，MIT 授權。沒有網路請求、遙測、遊戲注入、自製 DirectX Hook、背景服務或管理員權限需求。
 
 v0.3.x 是以 Avalonia 重新開發的新版，與原 WPF v0.2.0 分開保存、分開設定；v0.2.0 的程式碼、Tag 與 Release 不受影響。
 
 ## English overview
 
-GameClock Overlay is a transparent, always-on-top desktop clock for Windows 11 x64, rebuilt on Avalonia 12.1.6 and .NET 11. It shows local time in 24- or 12-hour format with optional seconds, a chosen font, color, size and opacity, at a screen corner or a free position.
+GameClock Overlay is a transparent, always-on-top desktop clock for Windows 11 x64, rebuilt on Avalonia 12.2.1 and .NET 11. It shows local time in 24- or 12-hour format with optional seconds, a chosen font, color, size and opacity, at a screen corner or a free position.
 
 Version 0.3.x adds an optional **in-game clock through RTSS (RivaTuner Statistics Server)**. RTSS is a separate program that you install yourself; it is not bundled or downloaded. GameClock Overlay can optionally start an installed RTSS when it starts (on by default, only while the in-game clock is on; RTSS itself asks for administrator rights). MSI Afterburner is not required. GameClock Overlay only writes its own text into RTSS shared memory: it does not change RTSS settings or other apps' on-screen displays, and it never injects into games.
 
-Click-through can be unlocked with **Ctrl + Alt + Shift + F10** or the tray menu. The interface supports Traditional Chinese, English and Japanese. Requires the [.NET 11 Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) (framework-dependent package).
+Click-through can be unlocked with **Ctrl + Alt + Shift + F10** or the tray menu. The interface supports Traditional Chinese, English and Japanese. Requires the [.NET 11 Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) **11.0.1 or later** (Microsoft.NETCore.App, includes the 2026-12-08 security update; framework-dependent package). The Desktop Runtime is not required, but Desktop Runtime 11.0.1 or later also works because it includes the .NET Runtime.
 
-Download the [v0.3.1 Windows x64 ZIP](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.1/GameClockOverlay-v0.3.1-win-x64.zip) and check it against [SHA256SUMS-v0.3.1.txt](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.1/SHA256SUMS-v0.3.1.txt).
+Download the [v0.3.2 Windows x64 ZIP](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.2/GameClockOverlay-v0.3.2-win-x64.zip) and check it against [SHA256SUMS-v0.3.2.txt](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.2/SHA256SUMS-v0.3.2.txt).
 
 ## 啟動與使用
 
-正式版本為 [v0.3.1](https://github.com/Kaido-MSVC/GameClockOverlay/releases/tag/v0.3.1)。下載後，請使用 [SHA256SUMS-v0.3.1.txt](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.1/SHA256SUMS-v0.3.1.txt) 核對 Windows x64 ZIP。若要使用遊戲內時鐘，請另行安裝 RTSS，並依照下方的 [RTSS 設定](#遊戲內時鐘rtss) 啟用。
+正式版本為 [v0.3.2](https://github.com/Kaido-MSVC/GameClockOverlay/releases/tag/v0.3.2)。下載後，請使用 [SHA256SUMS-v0.3.2.txt](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.2/SHA256SUMS-v0.3.2.txt) 核對 Windows x64 ZIP。若要使用遊戲內時鐘，請另行安裝 RTSS，並依照下方的 [RTSS 設定](#遊戲內時鐘rtss) 啟用。
 
-1. 安裝 [.NET 11 Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)（Microsoft.NETCore.App 11.0.0 以上的同主版本）。
-2. 完整解壓縮 [GameClockOverlay-v0.3.1-win-x64.zip](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.1/GameClockOverlay-v0.3.1-win-x64.zip)，執行 `win-x64/GameClockOverlay.exe`。請保留所有 DLL、JSON、文件與 `licenses/`。
+1. 安裝 [.NET 11 Runtime x64](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)：需要 **.NET Runtime 11.0.1 以上**（Microsoft.NETCore.App，含 2026-12-08 安全性更新）。不需要 Desktop Runtime；已安裝 Desktop Runtime 11.0.1 以上也可以，因為它內含 .NET Runtime。
+2. 完整解壓縮 [GameClockOverlay-v0.3.2-win-x64.zip](https://github.com/Kaido-MSVC/GameClockOverlay/releases/download/v0.3.2/GameClockOverlay-v0.3.2-win-x64.zip)，執行 `win-x64/GameClockOverlay.exe`。請保留所有 DLL、JSON、文件與 `licenses/`。
 
 本套件是未簽章的 framework-dependent 版本，不包含 .NET Runtime。
 
@@ -60,11 +60,11 @@ Download the [v0.3.1 Windows x64 ZIP](https://github.com/Kaido-MSVC/GameClockOve
 - 多螢幕、混合 DPI、螢幕插拔未實機驗證。Windows 10／ARM64 未驗證。
 - 拖曳時鐘後，已開啟的位置／螢幕下拉選單可能仍顯示舊值；實際位置與保存值正確。
 
-詳細說明見 [Release Notes](RELEASE-NOTES-0.3.1.md)、[CHANGELOG](CHANGELOG.md) 與 [第三方元件](THIRD-PARTY-NOTICES.md)。
+詳細說明見 [Release Notes](RELEASE-NOTES-0.3.2.md)、[CHANGELOG](CHANGELOG.md) 與 [第三方元件](THIRD-PARTY-NOTICES.md)。
 
 ## 建置與測試
 
-SDK **11.0.100**（`global.json` 固定）、`net11.0-windows`、C# 15、x64。
+SDK **11.0.101**（`global.json` 指定，`rollForward: latestPatch` 只自動採用 11.0.1xx 的 patch 版）、`net11.0-windows`、C# 15、x64。
 
 ```powershell
 dotnet restore GameClockOverlay.slnx --locked-mode

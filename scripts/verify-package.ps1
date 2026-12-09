@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Zip,
     [Parameter(Mandatory = $true)][string]$ExtractTo,
     [Parameter(Mandatory = $true)][string]$PublishDirectory,
-    [string]$Version = '0.3.1'
+    [string]$Version = '0.3.2'
 )
 $ErrorActionPreference = 'Stop'
 if (Test-Path -LiteralPath $ExtractTo) { throw "Extraction destination already exists: $ExtractTo" }

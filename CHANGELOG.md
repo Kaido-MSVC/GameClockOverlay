@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.2 — 2026-12-09
+
+Assembly／檔案版本 0.3.2.0；資訊版本 0.3.2。只更新相依套件與建置環境，功能與使用者設定不變。
+
+### 相依套件
+
+- Avalonia、Avalonia.Desktop、Avalonia.Themes.Fluent：12.1.6 → **12.2.1**（三者維持同一版本）。
+- 遞移相依隨 Avalonia 變動，不另外指定版本：MicroCom.Runtime 0.11.6 → 0.11.7、Avalonia.BuildServices 11.3.2 → 12.0.0（僅建置時使用）。SkiaSharp 3.119.4、HarfBuzzSharp 8.3.1.3、Avalonia.Angle.Windows.Natives 2.1.27548.20260419、Tmds.DBus.Protocol 0.94.1 不變。
+- 兩個專案的 `packages.lock.json` 以 `--force-evaluate` 重新產生；NuGetAudit（all）沒有回報漏洞。
+- `licenses/` 改附 `Avalonia-12.2.1-LICENSE.txt`、`MicroCom.Runtime-0.11.7-LICENSE.txt`（仍為 MIT，著作權取自對應版本的 nuspec），移除 12.1.6／0.11.6 的舊檔；THIRD-PARTY-NOTICES、封裝與驗證腳本、授權測試、「關於」文字同步更新。
+
+### 建置與執行環境
+
+- `global.json`：SDK 11.0.100（rollForward disable）→ **11.0.101**（rollForward latestPatch）。原因：.NET 11.0.1 安全性更新（2026-12-08，SDK 11.0.101／runtime 11.0.1）；latestPatch 只自動採用 11.0.1xx 的 patch 版，不跳到其他 feature band 或主版本。
+- 執行需求：需要 **.NET Runtime 11.0.1 以上**（Microsoft.NETCore.App，含 2026-12-08 安全性更新）；不需要 Desktop Runtime。`runtimeconfig.json` 仍宣告 11.0.0，所以 11.0.0 也能啟動，11.0.1 是建議的最低版本，程式不會強制檢查。
+- 測試：Avalonia 12.2 新增的分析器 AVA2003（未經型別檢查轉型 `ApplicationLifetime`）在 `tests/Program.cs` 觸發，改用型別檢查；行為不變。
+
 ## 0.3.1 — 2026-11-17
 
 Assembly／檔案版本 0.3.1.0；資訊版本 0.3.1。
