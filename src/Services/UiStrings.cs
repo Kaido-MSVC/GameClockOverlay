@@ -104,7 +104,7 @@ internal static class UiStrings
             ("HotkeyFailedNew","狀態：註冊失敗（錯誤碼 {1}）。{0} 可能已被其他程式占用，例如原 WPF 版正在執行。快捷鍵與滑鼠穿透目前停用，請改用系統匣的「開啟設定」；結束占用的程式後重新啟動本程式即可重試。","Status: not registered (error {1}). {0} may be in use by another app, such as the original WPF version. The hotkey and click through are disabled; use Open settings in the tray. Close the other app and restart this one to retry.","状態：登録できません（エラー {1}）。{0} は別のアプリ（旧 WPF 版など）が使用している可能性があります。ショートカットとマウス透過は無効です。トレイの「設定を開く」を使用してください。他のアプリを終了してから再起動すると再試行できます。"),
             ("OpenSettingsHotkey","開啟設定（{0}）","Open settings ({0})","設定を開く（{0}）"),
             // {0}＝assembly 的資訊版本（csproj InformationalVersion）。
-            ("AboutNew","v{0} · C# 15 / .NET 11 / Avalonia 12.1.6\n遊戲內時鐘透過另外安裝的 RTSS 顯示。原 WPF v0.2.0 保持獨立。授權原文可在下方離線閱讀。","v{0} · C# 15 / .NET 11 / Avalonia 12.1.6\nThe in-game clock uses a separately installed RTSS. WPF v0.2.0 remains separate. Read license texts offline below.","v{0} · C# 15 / .NET 11 / Avalonia 12.1.6\nゲーム内時計は別途インストールした RTSS で表示します。旧 WPF v0.2.0 とは独立しています。以下でライセンス原文を参照できます。")
+            ("AboutNew","v{0} · C# 15 / .NET 11 / Avalonia 12.2.1\n遊戲內時鐘透過另外安裝的 RTSS 顯示。原 WPF v0.2.0 保持獨立。授權原文可在下方離線閱讀。","v{0} · C# 15 / .NET 11 / Avalonia 12.2.1\nThe in-game clock uses a separately installed RTSS. WPF v0.2.0 remains separate. Read license texts offline below.","v{0} · C# 15 / .NET 11 / Avalonia 12.2.1\nゲーム内時計は別途インストールした RTSS で表示します。旧 WPF v0.2.0 とは独立しています。以下でライセンス原文を参照できます。")
         ];
         foreach(var row in rows)Strings.Values[row.Key]=[row.Zh,row.En,row.Ja];
     }

@@ -1,6 +1,6 @@
 # GameClock Overlay
 
-Windows 11 x64 個人桌面時鐘，C# 15、.NET 11、Avalonia 12.1.6。v0.3.0 提供桌面時鐘與選用的 RTSS Shared Memory 遊戲內時鐘。
+Windows 11 x64 個人桌面時鐘，C# 15、.NET 11、Avalonia 12.2.1。v0.3.0 提供桌面時鐘與選用的 RTSS Shared Memory 遊戲內時鐘。
 
 主要來源位於 src，必要回歸測試位於 tests。桌面顯示、拖曳、穿透、快捷鍵、系統匣及設定保存沿用已驗證的 Avalonia 實作；RTSS 是外部依賴，不隨包提供、不修改全域設定、不新增遊戲注入或自製 Hook。
 

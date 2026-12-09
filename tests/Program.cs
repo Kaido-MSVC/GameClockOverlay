@@ -78,7 +78,7 @@ internal static partial class Program
             app.ViewModel.FontSize=44;app.ViewModel.TextColor="#85B6FF";
             app.ViewModel.GameClockEnabled=true;
             connected=WaitUntil(()=>app.Rtss.Status.Link==global::GameClockOverlay.AvaloniaApp.Services.Rtss.RtssLink.Connected && osd.Owned()==1,2000);
-            accepted=((IClassicDesktopStyleApplicationLifetime)app.ApplicationLifetime!).TryShutdown();
+            if(app.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)accepted=desktop.TryShutdown();
             savedDuringRequest=File.Exists(App.TestSettingsPath!) && SettingsStore.Read(App.TestSettingsPath!) is {FontSize:44,TextColor:"#85B6FF",GameClockEnabled:true};
             ownedAfterRequest=osd.Owned();
             if(accepted!=true)_=app.QuitAsync();

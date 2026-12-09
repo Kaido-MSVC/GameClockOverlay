@@ -103,7 +103,7 @@ internal static partial class Program
         var licenseFiles=Directory.GetFiles(Path.Combine(dir,"licenses"));
         Check(licenseFiles.Where(f=>Path.GetFileName(f).Contains("-LICENSE",StringComparison.Ordinal)).All(f=>!System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(f),"<year>|<owner>|<copyright holders>"))
             && !licenseFiles.Any(f=>Path.GetFileName(f) is "MIT.txt" or "BSD-3-Clause.txt"),"gco04-no-license-placeholders");
-        foreach(string need in new[]{"Avalonia-12.1.6-LICENSE.txt","MicroCom.Runtime-0.11.6-LICENSE.txt","Tmds.DBus.Protocol-0.94.1-LICENSE.txt"})
+        foreach(string need in new[]{"Avalonia-12.2.1-LICENSE.txt","MicroCom.Runtime-0.11.7-LICENSE.txt","Tmds.DBus.Protocol-0.94.1-LICENSE.txt"})
             Check(File.Exists(Path.Combine(dir,"licenses",need)),"gco04-license-shipped-"+need);
 
         // GCO-03：命令列直接帶 --ui-test 啟動正式產品，不得另開共用真實設定與正式 RTSS Owner 的實體。

@@ -78,7 +78,7 @@ components:
 - 深色時鐘預覽、可讀錯誤訊息與持續可見的操作狀態。
 - 適中視窗與可捲動的分頁內容。
 
-來源為 `PRODUCT.md`、`src/Views/SettingsWindow.cs`、`src/Views/ClockWindow.cs`、`src/App.cs` 與 `src/Models/ClockSettings.cs`。技術基準為 C# 15、.NET 11、Avalonia / Avalonia.Desktop / Avalonia.Themes.Fluent 12.1.6。前置資料中的 `px` 為可攜式設計格式；套用至 Avalonia 時應視為 DIP，不是實體螢幕像素。
+來源為 `PRODUCT.md`、`src/Views/SettingsWindow.cs`、`src/Views/ClockWindow.cs`、`src/App.cs` 與 `src/Models/ClockSettings.cs`。技術基準為 C# 15、.NET 11、Avalonia / Avalonia.Desktop / Avalonia.Themes.Fluent 12.2.1。前置資料中的 `px` 為可攜式設計格式；套用至 Avalonia 時應視為 DIP，不是實體螢幕像素。
 
 `.impeccable/design.json` 採 schemaVersion 2，補充顯示名稱、合成色階、時鐘陰影、敘述與面板元件範例。合成色階僅供面板瀏覽，不是產品使用的色票。HTML／CSS 是原生控制項的結構示意，瀏覽器的滑入與焦點樣式不代表 Avalonia FluentTheme 的精確外觀；正式外觀以實作及既有截圖為準。
 

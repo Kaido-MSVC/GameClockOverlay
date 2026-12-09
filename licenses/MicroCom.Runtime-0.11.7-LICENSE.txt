@@ -1,4 +1,4 @@
-Applies to: MicroCom.Runtime 0.11.6 (NuGet license expression: MIT; copyright from the package nuspec).
+Applies to: MicroCom.Runtime 0.11.7 (NuGet license expression: MIT; copyright from the package nuspec).
 
 MIT License
 

@@ -42,7 +42,7 @@ foreach ($dll in @($actual | Where-Object Extension -eq '.dll')) {
     if ($dll.Name -like 'GameClockOverlay*' -or $dll.Name -like 'Avalonia*') { continue }
     if (!$notices.Contains($dll.Name)) { throw "Missing DLL notice: $($dll.Name)" }
 }
-foreach ($license in 'Avalonia-12.1.6-LICENSE.txt','MicroCom.Runtime-0.11.6-LICENSE.txt','Tmds.DBus.Protocol-0.94.1-LICENSE.txt') {
+foreach ($license in 'Avalonia-12.2.1-LICENSE.txt','MicroCom.Runtime-0.11.7-LICENSE.txt','Tmds.DBus.Protocol-0.94.1-LICENSE.txt') {
     if (!(Test-Path -LiteralPath (Join-Path $payload "licenses/$license"))) { throw "Missing license: $license" }
 }
 [ordered]@{

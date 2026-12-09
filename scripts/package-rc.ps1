@@ -50,7 +50,7 @@ try {
     # 必要檔案。
     $required = @('GameClockOverlay.exe', 'GameClockOverlay.dll', 'GameClockOverlay.deps.json',
         'GameClockOverlay.runtimeconfig.json', 'LICENSE', 'THIRD-PARTY-NOTICES.md', 'README.md', 'CHANGELOG.md',
-        "RELEASE-NOTES-$version.md", 'licenses\Avalonia-12.1.6-LICENSE.txt', 'licenses\MicroCom.Runtime-0.11.6-LICENSE.txt',
+        "RELEASE-NOTES-$version.md", 'licenses\Avalonia-12.2.1-LICENSE.txt', 'licenses\MicroCom.Runtime-0.11.7-LICENSE.txt',
         'licenses\Tmds.DBus.Protocol-0.94.1-LICENSE.txt', 'licenses\dotnet-runtime-LICENSE.txt')
     foreach ($name in $required) {
         if (!(Test-Path -LiteralPath (Join-Path $publish $name) -PathType Leaf)) { throw "Missing: $name" }
@@ -107,7 +107,7 @@ try {
     finally { $archive.Dispose() }
     $sourceManifest | Set-Content -LiteralPath $sourceSums -Encoding utf8
     [ordered]@{
-        Version = $version; Candidate = $(if (!$Official) { $Candidate }); Product = 'GameClock Overlay'; UiFramework = 'Avalonia 12.1.6'
+        Version = $version; Candidate = $(if (!$Official) { $Candidate }); Product = 'GameClock Overlay'; UiFramework = 'Avalonia 12.2.1'
         TargetFramework = 'net11.0-windows'; CSharp = '15.0'; SDK = (& dotnet --version).Trim(); Runtime = 'Microsoft.NETCore.App 11.0.0'
         Deployment = 'framework-dependent'; RID = 'win-x64'; GitCommit = $gitCommit; AssemblyName = 'GameClockOverlay'; Executable = 'GameClockOverlay.exe'
         SourceManifestSha256 = (Get-FileHash -LiteralPath $sourceSums -Algorithm SHA256).Hash.ToLowerInvariant()

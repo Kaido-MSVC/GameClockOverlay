@@ -1,6 +1,6 @@
 Applies to: Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Win32, Avalonia.Skia,
 Avalonia.HarfBuzz, Avalonia.FreeDesktop, Avalonia.FreeDesktop.AtSpi, Avalonia.X11, Avalonia.Native,
-Avalonia.Remote.Protocol 12.1.6 (NuGet license expression: MIT; copyright from the package nuspec).
+Avalonia.Remote.Protocol 12.2.1 (NuGet license expression: MIT; copyright from the package nuspec).
 
 MIT License
 
