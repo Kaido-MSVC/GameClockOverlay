@@ -8,7 +8,7 @@
 
 | 輸出檔案 | 套件與版本 | 授權 | 著作權 | 條文 |
 | --- | --- | --- | --- | --- |
-| `Avalonia*.dll`（Base、Controls、Desktop、Dialogs、FreeDesktop、FreeDesktop.AtSpi、HarfBuzz、Markup、Markup.Xaml、Metal、MicroCom、Native、OpenGL、Remote.Protocol、Skia、Themes.Fluent、Vulkan、Win32、Win32.Automation、X11、DesignerSupport） | Avalonia 家族 12.2.1 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | `licenses/Avalonia-12.2.1-LICENSE.txt` |
+| `Avalonia*.dll`（Base、Controls、Desktop、Dialogs、FreeDesktop、FreeDesktop.AtSpi、HarfBuzz、Markup、Markup.Xaml、Metal、MicroCom、Native、OpenGL、Remote.Protocol、Skia、Themes.Fluent、Vulkan、Win32、Win32.Automation、X11、DesignerSupport） | Avalonia 家族 12.2.2 | MIT | Copyright 2013-2026 © The AvaloniaUI Project | `licenses/Avalonia-12.2.2-LICENSE.txt` |
 | `MicroCom.Runtime.dll` | MicroCom.Runtime 0.11.7 | MIT | Copyright 2021 © Nikita Tsukanov | `licenses/MicroCom.Runtime-0.11.7-LICENSE.txt` |
 | `Tmds.DBus.Protocol.dll` | Tmds.DBus.Protocol 0.94.1 | MIT | Tom Deseyn（nuspec 未列年份） | `licenses/Tmds.DBus.Protocol-0.94.1-LICENSE.txt` |
 | `SkiaSharp.dll` | SkiaSharp 3.119.4 | MIT | © Microsoft Corporation；Xamarin, Inc. | `licenses/SkiaSharp-3.119.4-LICENSE.txt` |

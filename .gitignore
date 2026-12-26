@@ -19,3 +19,9 @@ TestResults/
 settings.json
 settings.json.bak
 settings.json.invalid-*
+screenshots/
+*.bak
+*.exe
+*.pdb
+*.zip
+RELEASE-CANDIDATE-*.md

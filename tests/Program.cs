@@ -197,7 +197,12 @@ internal static partial class Program
         Check(imported is {Language:"ja",ShowSeconds:true,Opacity:.6,ClickThrough:true,FontSize:48,MonitorDevice:"legacy-display",UseMonitorBounds:true,Position:"Free",X:100,Y:200,Topmost:true,ClockVisible:true},"actual-v0.2-schema-compatible");
         Check(File.ReadAllText(legacy)==old && SettingsStore.DefaultPath!=SettingsStore.LegacyPath,"legacy-read-only-and-separate-path");
         File.WriteAllText(path,"null");File.Delete(path+".bak");Check(new SettingsStore(path).Load().FontSize==32,"null-settings-fallback");
-        File.WriteAllText(path,new string('x',65537));Check(new SettingsStore(path).Load().FontSize==32,"oversized-settings-fallback");
+        int copies=Directory.GetFiles(Path.GetDirectoryName(path)!,"*.invalid-*").Length;
+        File.WriteAllText(path,new string('x',65537));var oversized=new SettingsStore(path);
+        Check(oversized.Load().FontSize==32,"oversized-settings-fallback");
+        Check(!oversized.SaveFinal(new()) && new FileInfo(path).Length==65537 &&
+            Directory.GetFiles(Path.GetDirectoryName(path)!,"*.invalid-*").Length==copies,"oversized-preserved-without-copy");
+        Check(!store.Save(new(){MonitorDevice=new string('x',65536)}) && new FileInfo(path).Length==65537,"oversized-save-rejected");
         foreach(string language in new[]{"zh-TW","en","ja"})
         {Strings.Use(language);Check(Strings.Get("Settings").Length>0,"language-"+language);}
         Check(Strings.Resolve("auto","zh-Hant-TW")=="zh-TW" && Strings.Resolve("auto","ja-JP")=="ja" && Strings.Resolve("auto","fr-FR")=="en","system-language-fallback");

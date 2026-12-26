@@ -64,7 +64,8 @@ public static class RtssInstall
     {
         if(string.IsNullOrWhiteSpace(raw))return null;
         string value=Environment.ExpandEnvironmentVariables(raw.Trim().Trim('"').Trim());
-        if(value.Length is 0 or >1024 || !Path.IsPathFullyQualified(value))return null;
+        // 在查詢檔案與版本前就排除 UNC 和裝置路徑。
+        if(value.Length is <3 or >1024 || !char.IsAsciiLetter(value[0]) || value[1]!=':' || !Path.IsPathFullyQualified(value))return null;
         try{return Path.GetFullPath(value);}
         catch(Exception ex) when(ex is ArgumentException or NotSupportedException or PathTooLongException){return null;}
     }

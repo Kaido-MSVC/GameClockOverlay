@@ -189,6 +189,8 @@ internal static partial class Program
         var store=new SettingsStore(Path.Combine(dir,"launch.json"));
         Check(store.Save(new ClockSettings{AutoStartRtss=false,RtssPath=custom}) && new SettingsStore(store.Path).Load() is {AutoStartRtss:false} loaded && loaded.RtssPath==custom,"settings-rtss-roundtrip");
         Check(store.Save(new ClockSettings{AutoStartRtss=true,RtssPath=missing}) && new SettingsStore(store.Path).Load() is {AutoStartRtss:true} kept && kept.RtssPath==missing,"settings-rtss-stale-path-kept-for-warning");
+        foreach(var remote in new[]{@"\\server\share\RTSS.exe","//server/share/RTSS.exe",@"\\?\UNC\server\share\RTSS.exe"})
+            Check(RtssInstall.Validate(remote,_=>throw new InvalidOperationException()) is null,"rtss-no-remote-probe-"+remote);
         var oversized=new ClockSettings{RtssPath=new string('x',2000)};oversized.Normalize();
         Check(oversized.RtssPath=="","settings-rtss-path-oversized-cleared");
 

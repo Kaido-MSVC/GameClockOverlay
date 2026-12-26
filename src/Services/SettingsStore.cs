@@ -18,20 +18,32 @@ public sealed class SettingsStore(string path)
         catch (Exception ex) when (IsReadError(ex))
         {
             Error = ex.Message;
-            try { File.Copy(Path,Path+".invalid-"+Guid.NewGuid().ToString("N"),false); }
+            try
+            {
+                var original=ReadBounded(Path);
+                using var copy=new FileStream(Path+".invalid-"+Guid.NewGuid().ToString("N"),FileMode.CreateNew,FileAccess.Write,FileShare.None);
+                copy.Write(original);
+                copy.Flush(true);
+            }
             catch (Exception copy) when (IsReadError(copy)) { blocked = true; Error += " / "+copy.Message; }
             try { var backup=Read(Path+".bak"); Recovered=true; return backup; }
             catch (Exception backup) when (IsReadError(backup)) { return new(); }
         }
     }
-    public static ClockSettings Read(string path)
+    private const int MaxBytes=65536;
+    private static byte[] ReadBounded(string path)
     {
         byte[] bytes;
         using(var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
         {
-            if(input.Length>65536) throw new JsonException("Settings exceed 64 KB.");
+            if(input.Length>MaxBytes) throw new JsonException("Settings exceed 64 KB.");
             bytes=new byte[input.Length];input.ReadExactly(bytes);
         }
+        return bytes;
+    }
+    public static ClockSettings Read(string path)
+    {
+        var bytes=ReadBounded(path);
         var value=JsonSerializer.Deserialize<ClockSettings>(bytes) ?? throw new JsonException("Empty settings.");
         // Avalonia-1／Avalonia-2／v0.2 的設定檔沒有遊戲內時鐘位置：保留原本的 RTSS 位置，不套用新預設的右上角。
         using(var document=JsonDocument.Parse(bytes))
@@ -53,7 +65,11 @@ public sealed class SettingsStore(string path)
         {
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path)!);
             using(var output=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
-            { JsonSerializer.Serialize(output,value,new JsonSerializerOptions{WriteIndented=true}); output.Flush(true); }
+            {
+                JsonSerializer.Serialize(output,value,new JsonSerializerOptions{WriteIndented=true});
+                if(output.Length>MaxBytes) throw new JsonException("Settings exceed 64 KB.");
+                output.Flush(true);
+            }
             if(File.Exists(Path)) File.Replace(temp,Path,Recovered ? null : Path+".bak");
             else File.Move(temp,Path);
             Recovered=false; Error=null; return true;

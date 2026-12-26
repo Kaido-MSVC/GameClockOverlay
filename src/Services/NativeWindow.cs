@@ -28,6 +28,7 @@ internal static class NativeWindow
     internal static void ClickThrough(nint hwnd,bool enabled)
     {
         long current=GetWindowLongPtr(hwnd,ExStyle).ToInt64();
+        if(current==0 && Marshal.GetLastPInvokeError()!=0) throw new Win32Exception(Marshal.GetLastPInvokeError());
         long updated=(current|NoActivate|Layered)&~Transparent;
         if(enabled) updated|=Transparent;
         Marshal.SetLastPInvokeError(0);

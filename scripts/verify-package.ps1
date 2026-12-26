@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Zip,
     [Parameter(Mandatory = $true)][string]$ExtractTo,
     [Parameter(Mandatory = $true)][string]$PublishDirectory,
-    [string]$Version = '0.3.2'
+    [string]$Version = '0.3.3'
 )
 $ErrorActionPreference = 'Stop'
 if (Test-Path -LiteralPath $ExtractTo) { throw "Extraction destination already exists: $ExtractTo" }
@@ -36,13 +36,13 @@ $info = (Get-Item -LiteralPath $exe).VersionInfo
 $assembly = [Reflection.AssemblyName]::GetAssemblyName((Join-Path $payload 'GameClockOverlay.dll'))
 if ($info.ProductVersion -ne $Version -or $info.FileVersion -ne "$Version.0" -or $assembly.Name -ne 'GameClockOverlay' -or $assembly.Version -ne [version]"$Version.0") { throw 'Version or assembly mismatch' }
 $runtime = Get-Content -LiteralPath (Join-Path $payload 'GameClockOverlay.runtimeconfig.json') -Raw | ConvertFrom-Json
-if ($runtime.runtimeOptions.framework.name -ne 'Microsoft.NETCore.App' -or $runtime.runtimeOptions.framework.version -ne '11.0.0' -or $runtime.runtimeOptions.includedFrameworks) { throw 'Runtime mismatch' }
+if ($runtime.runtimeOptions.framework.name -ne 'Microsoft.NETCore.App' -or $runtime.runtimeOptions.framework.version -ne '11.0.1' -or $runtime.runtimeOptions.includedFrameworks) { throw 'Runtime mismatch' }
 $notices = Get-Content -LiteralPath (Join-Path $payload 'THIRD-PARTY-NOTICES.md') -Raw
 foreach ($dll in @($actual | Where-Object Extension -eq '.dll')) {
     if ($dll.Name -like 'GameClockOverlay*' -or $dll.Name -like 'Avalonia*') { continue }
     if (!$notices.Contains($dll.Name)) { throw "Missing DLL notice: $($dll.Name)" }
 }
-foreach ($license in 'Avalonia-12.2.1-LICENSE.txt','MicroCom.Runtime-0.11.7-LICENSE.txt','Tmds.DBus.Protocol-0.94.1-LICENSE.txt') {
+foreach ($license in 'Avalonia-12.2.2-LICENSE.txt','MicroCom.Runtime-0.11.7-LICENSE.txt','Tmds.DBus.Protocol-0.94.1-LICENSE.txt') {
     if (!(Test-Path -LiteralPath (Join-Path $payload "licenses/$license"))) { throw "Missing license: $license" }
 }
 [ordered]@{
